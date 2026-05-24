@@ -1,0 +1,29 @@
+{
+  "name": "arcis-example-nextjs",
+  "version": "1.0.0",
+  "description": "Minimal Next.js + Arcis app. One middleware.ts line protects the whole app against XSS, SQLi, path traversal, command injection, SSTI, NoSQL, XXE, header injection, and 12 more attack vectors.",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "attack": "node attack.js"
+  },
+  "license": "MIT",
+  "author": "Gagan CM",
+  "dependencies": {
+    "@arcis/node": "^1.6.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

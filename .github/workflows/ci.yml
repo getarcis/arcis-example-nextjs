@@ -1,0 +1,36 @@
+name: CI
+
+# Smoke test on every push + PR. Verifies that:
+#   1. npm install resolves the dependency tree (Arcis + Next.js + React)
+#   2. middleware.ts + attack.js parse cleanly (catches stray syntax bugs
+#      before they reach a user trying the demo cold)
+#
+# Does NOT yet boot the dev server + fire the attack script in CI. That
+# pattern is shipping in a follow-up across all five example repos via
+# ci-hardening.md B3 (pack-and-attack QA).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["20", "22"]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install --no-audit --no-fund
+      - name: Verify attack.js parses
+        run: node --check attack.js
+      - name: Type-check the Next.js project
+        run: npx tsc --noEmit
